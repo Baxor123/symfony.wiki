@@ -63,7 +63,7 @@ http://symfony.com/doc/current/bundles/FOSUserBundle/index.html
 
 
 
-installing bootstrap:
+installing bootstrap:   maak aan in : web/bundles/app  plak hier de download van bootstrap
 
 index.html.twig is je homepagina  (kan je renamen naar base.html	
 
