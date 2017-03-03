@@ -1,4 +1,53 @@
- private $file;
+`> <?php
+
+namespace AppBundle\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
+
+/**
+ * pizzas
+ *
+ * @ORM\Table(name="pizzas")
+ * @ORM\Entity(repositoryClass="AppBundle\Repository\pizzasRepository")
+ */
+class pizzas
+{
+    /**
+     * @var int
+     *
+     * @ORM\Column(name="id", type="integer")
+     * @ORM\Id
+     * @ORM\GeneratedValue(strategy="AUTO")
+     */
+    private $id;
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="pizzaCode", type="string", length=15, nullable=true, unique=true)
+     */
+    private $pizzaCode;
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="opslagPath", type="string", length=255, nullable=true)
+     */
+    private $opslagPath;
+
+    /**
+     * @var float
+     *
+     * @ORM\Column(name="prijs", type="float", nullable=true)
+     */
+    private $prijs;
+
+     /**
+     * @Assert\File(maxSize="6000000")
+     */
+    private $file;
 
     /**
      * Sets file.
@@ -77,5 +126,82 @@
      *
      * @return int
      */
+    public function getId()
+    {
+        return $this->id;
+    }
 
+    /**
+     * Set pizzaCode
+     *
+     * @param string $pizzaCode
+     *
+     * @return pizzas
+     */
+    public function setPizzaCode($pizzaCode)
+    {
+        $this->pizzaCode = $pizzaCode;
 
+        return $this;
+    }
+
+    /**
+     * Get pizzaCode
+     *
+     * @return string
+     */
+    public function getPizzaCode()
+    {
+        return $this->pizzaCode;
+    }
+
+    /**
+     * Set opslagPath
+     *
+     * @param string $opslagPath
+     *
+     * @return pizzas
+     */
+    public function setOpslagPath($opslagPath)
+    {
+        $this->opslagPath = $opslagPath;
+
+        return $this;
+    }
+
+    /**
+     * Get opslagPath
+     *
+     * @return string
+     */
+    public function getOpslagPath()
+    {
+        return $this->opslagPath;
+    }
+
+    /**
+     * Set prijs
+     *
+     * @param float $prijs
+     *
+     * @return pizzas
+     */
+    public function setPrijs($prijs)
+    {
+        $this->prijs = $prijs;
+
+        return $this;
+    }
+
+    /**
+     * Get prijs
+     *
+     * @return float
+     */
+    public function getPrijs()
+    {
+        return $this->prijs;
+    }
+
+}
+`
